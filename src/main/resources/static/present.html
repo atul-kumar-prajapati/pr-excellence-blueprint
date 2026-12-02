@@ -39,22 +39,19 @@
         <section class="slide" data-segment="why">
           <p class="kicker">1. Why this, now</p>
           <h1>You used to raise maybe two PRs a week. With an agent, twenty is normal.</h1>
-          <div class="beat is-hidden card">Volume went up. The bar did not move.</div>
-          <div class="beat is-hidden card">In an enterprise, especially on Java, “it works” is not a PR.</div>
-          <div class="beat is-hidden card">It has to last. Stay fast. Stay compliant. Stay maintainable. Stay secure. Basically check the relevant NFRs.</div>
-          <div class="beat is-hidden card">Integrations need to hold. Other people will live with it, so you write for them. You do these today and build a reputation gradually.</div>
+          <div class="stack">
+            <div class="beat is-hidden card">Volume went up. The bar did not move.</div>
+            <div class="beat is-hidden card">In an enterprise, especially on Java, “it works” is not a PR.</div>
+            <div class="beat is-hidden card">It has to last. Stay fast. Stay compliant. Stay maintainable. Stay secure. Basically check the relevant NFRs.</div>
+            <div class="beat is-hidden card">Integrations need to hold. Other people will live with it, so you write for them. You do these today and build a reputation gradually.</div>
+          </div>
         </section>
 
         <section class="slide" data-segment="why">
           <p class="kicker">2. We raised a 5,000-line PR. They said no.</p>
-          <h1>One PR. About five thousand lines.</h1>
-          <ul class="timeline">
-            <li class="beat is-hidden">They said: we cannot merge this.</li>
-            <li class="beat is-hidden">If it went in and failed, you would not even know what broke.</li>
-            <li class="beat is-hidden">They reminded us: CodeWalnut is supposed to be the small-PR shop. Reputation on the line.</li>
-            <li class="beat is-hidden">We split it that night. One around 2,000 lines. Several around 500. Then they signed off.</li>
-          </ul>
-          <p class="takeaway beat is-hidden">A big PR does not save time. It hides the break, and it burns the people who have to merge it.</p>
+          <h1>We raised a 5,000-line PR. They said no.</h1>
+          <p class="story">One PR. About five thousand lines. They said we cannot merge this. If it went in and failed, you would not even know what broke. They reminded us: CodeWalnut is supposed to be the small-PR shop. Reputation on the line. We split it that night. One around 2,000 lines. Several around 500. Then they signed off.</p>
+          <p class="takeaway">A big PR does not save time. It hides the break, and it burns the people who have to merge it.</p>
         </section>
 
         <section class="slide" data-segment="bar">
@@ -65,19 +62,23 @@
         <section class="slide" data-segment="bar">
           <p class="kicker">What makes the reviewer’s job easy?</p>
           <h1>They can finish it without guessing.</h1>
-          <div class="card">You followed the coding standards. Lint is already green. They are not here to argue about tabs.</div>
-          <div class="beat is-hidden card">You ran the tests, and the tests would fail if the change were wrong.</div>
-          <div class="beat is-hidden card">The Why is in the PR. They can see the purpose without opening Jira.</div>
-          <div class="beat is-hidden card">The production change is small enough to read. Tests can be longer than the code they protect. That is fine. A hard line-count on the whole PR is not the rule. Past a sitting’s worth of behavior change, people skim.</div>
+          <div class="stack">
+            <div class="card">You followed the coding standards. Lint is already green. They are not here to argue about tabs.</div>
+            <div class="beat is-hidden card">You ran the tests, and the tests would fail if the change were wrong.</div>
+            <div class="beat is-hidden card">The Why is in the PR. They can see the purpose without opening Jira.</div>
+            <div class="beat is-hidden card">The production change is small enough to read. Tests can be longer than the code they protect. That is fine. A hard line-count on the whole PR is not the rule. Past a sitting’s worth of behavior change, people skim.</div>
+          </div>
         </section>
 
         <section class="slide" data-segment="bar">
           <p class="kicker">What makes it safe to release?</p>
           <h1>You already thought about Monday.</h1>
-          <div class="card">Logs and metrics so support can see what happened.</div>
-          <div class="beat is-hidden card">The product owner can tell it actually does what was asked, because you attached test evidence.</div>
-          <div class="beat is-hidden card">If we have to back out, we know how. Often that is just the previous build. Say so when it is more than that.</div>
-          <p class="takeaway beat is-hidden">To know it is safe to release, we have to know who gets hurt and the blast radius.</p>
+          <div class="stack">
+            <div class="card">Logs and metrics so support can see what happened.</div>
+            <div class="beat is-hidden card">The product owner can tell it actually does what was asked, because you attached test evidence.</div>
+            <div class="beat is-hidden card">If we have to back out, we know how. Often that is just the previous build. Say so when it is more than that.</div>
+            <p class="takeaway beat is-hidden">To know it is safe to release, we have to know who gets hurt and the blast radius.</p>
+          </div>
         </section>
 
         <section class="slide" data-segment="who">
@@ -174,7 +175,6 @@
             </div>
           </div>
           <p class="takeaway">Green CI is not the same as safe. Read the deleted lines.</p>
-          <p class="muted">Architects: everyone on PR #2. The next two slides have the hunks if you stay in the browser. Click a line. Score 1 to 5.</p>
         </section>
 
         <section class="slide" data-segment="lab">

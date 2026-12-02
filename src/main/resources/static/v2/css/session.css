@@ -374,8 +374,35 @@ textarea {
 }
 
 .present-mode h1 {
-  font-size: clamp(1.15rem, 3vh, 1.85rem);
+  font-size: clamp(1.05rem, 2.15vw, 1.55rem);
+  line-height: 1.22;
   margin: 0 0 0.45rem;
+  text-wrap: pretty;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+}
+
+.present-mode .story {
+  font-size: 1.08rem;
+  line-height: 1.45;
+  max-width: 48rem;
+  margin: 0 0 0.8rem;
+}
+
+.present-mode .stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.present-mode .stack .card,
+.present-mode .stack .beat {
+  margin-top: 0;
+  flex: 0 0 auto;
 }
 
 .present-mode h2 {
