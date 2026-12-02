@@ -81,7 +81,7 @@ agendaLinks.forEach((link) => {
   });
 });
 
-document.querySelectorAll(".who").forEach((card) => {
+document.querySelectorAll(".who, .habit").forEach((card) => {
   card.addEventListener("click", () => card.classList.toggle("open"));
 });
 

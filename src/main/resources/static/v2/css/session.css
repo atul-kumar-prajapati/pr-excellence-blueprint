@@ -245,18 +245,27 @@ h2 { font-size: 1.4rem; margin: 0 0 0.4rem; }
 
 .beat.is-hidden { display: none; }
 
-.who {
+.who,
+.habit {
   border: 2px solid var(--ink);
   background: var(--panel);
   padding: 0.9rem 1rem;
   cursor: pointer;
   min-height: 7rem;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  width: 100%;
 }
 
-.who small { display: block; margin-top: 0.45rem; color: var(--muted); font-size: 1rem; }
-.who .need { display: none; }
-.who.open .need { display: block; }
-.who.open .hint { display: none; }
+.who small,
+.habit small { display: block; margin-top: 0.45rem; color: var(--muted); font-size: 1rem; }
+.who .need,
+.habit .need { display: none; }
+.who.open .need,
+.habit.open .need { display: block; }
+.who.open .hint,
+.habit.open .hint { display: none; }
 
 .code {
   font-family: ui-monospace, "SF Mono", Menlo, monospace;
@@ -372,10 +381,15 @@ textarea {
   hyphens: none;
 }
 
-.present-mode .story {
-  font-size: 1.2rem;
+.present-mode .story,
+.present-mode .lead,
+.present-mode .slide > p {
+  font-size: 1.15rem;
   line-height: 1.45;
   max-width: 46rem;
+}
+
+.present-mode .story {
   margin: 0 0 0.9rem;
 }
 
@@ -398,12 +412,21 @@ textarea {
   font-size: 1.2rem;
 }
 
-.present-mode .lead {
-  font-size: 1.2rem;
+.present-mode .who,
+.present-mode .habit {
+  min-height: 0;
+  padding: 0.65rem 0.75rem;
+}
+
+.present-mode .who small,
+.present-mode .habit small {
+  font-size: 1.15rem;
+  margin-top: 0.3rem;
 }
 
 .present-mode .card {
   padding: 0.7rem 0.95rem;
+  font-size: 1.15rem;
 }
 
 .present-mode .beat {
@@ -426,15 +449,6 @@ textarea {
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
-.present-mode .who {
-  min-height: 0;
-  padding: 0.65rem 0.75rem;
-}
-
-.present-mode .who small {
-  font-size: 0.9rem;
-  margin-top: 0.3rem;
-}
 
 .present-mode .code {
   font-size: 0.82rem;
