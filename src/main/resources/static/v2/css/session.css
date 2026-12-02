@@ -399,7 +399,7 @@ textarea {
   gap: 0.55rem;
   flex: 1 1 auto;
   min-height: 0;
-  overflow: hidden;
+  overflow: auto;
 }
 
 .present-mode .stack .card,
@@ -441,6 +441,19 @@ textarea {
 .present-mode .who strong,
 .present-mode .habit strong {
   font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+.present-mode .who .hint,
+.present-mode .habit .hint {
+  flex-shrink: 0;
+}
+
+.present-mode .who .need,
+.present-mode .habit .need {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
 }
 
 .present-mode .who small,
@@ -453,6 +466,7 @@ textarea {
 .present-mode .card {
   padding: 0.7rem 0.95rem;
   font-size: 1.15rem;
+  overflow: auto;
 }
 
 .present-mode .beat {
