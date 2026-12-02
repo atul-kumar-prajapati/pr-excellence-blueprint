@@ -526,6 +526,10 @@ textarea {
   line-height: 1.3;
 }
 
+.present-mode .rules .beat {
+  margin-top: 0;
+}
+
 .present-mode .home-close {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }

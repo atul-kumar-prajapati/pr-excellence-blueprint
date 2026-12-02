@@ -264,23 +264,23 @@
           <p class="kicker">7. Five rules we will not drop</p>
           <h1>Hold these after the lab.</h1>
           <ol class="rules">
-            <li><strong>One purpose per PR</strong><span>If you need “and” in the title, split it.</span></li>
-            <li><strong>No claim without evidence</strong><span>If you say you tested it, show the test. “Tested locally” should not be the norm.</span></li>
-            <li><strong>You own what you approve</strong><span>Read the deleted lines. Do not stamp LGTM on a skim.</span></li>
-            <li><strong>Keep it small enough to review</strong><span>Judge the behavior change, not a raw line-count. Tests can be longer. If they need twenty minutes of scrolling through mixed unrelated files, they will skim.</span></li>
-            <li><strong>Know who gets hurt if this is wrong</strong><span>Reviewer is one. Product, support, the API consumer, the person on call are others. Cover them in the PR.</span></li>
+            <li class="beat is-hidden"><strong>One purpose per PR</strong><span>If you need “and” in the title, split it.</span></li>
+            <li class="beat is-hidden"><strong>No claim without evidence</strong><span>If you say you tested it, show the test. “Tested locally” should not be the norm.</span></li>
+            <li class="beat is-hidden"><strong>You own what you approve</strong><span>Read the deleted lines. Do not stamp LGTM on a skim.</span></li>
+            <li class="beat is-hidden"><strong>Keep it small enough to review</strong><span>Judge the behavior change, not a raw line-count. Tests can be longer. If they need twenty minutes of scrolling through mixed unrelated files, they will skim.</span></li>
+            <li class="beat is-hidden"><strong>Know who gets hurt if this is wrong</strong><span>Reviewer is one. Product, support, the API consumer, the person on call are others. Cover them in the PR.</span></li>
           </ol>
         </section>
 
         <section class="slide" data-segment="ai">
           <p class="kicker">8. Agents</p>
           <h1>Use the agent. You still own every line.</h1>
-          <div class="grid two">
-            <div class="card">Ask it to draft the title and the Why from the diff. Check the Why stands alone without Jira, and that it did not invent work the ticket never asked for.</div>
-            <div class="card">Ask it to review against the checklist and suggest a 1 to 5. You keep the number.</div>
-            <div class="card">It will happily write a test that asserts nothing, or put <code>@Transactional</code> on a private method. That compiles. It is still wrong.</div>
-            <div class="card">Do not paste secrets or customer data into a prompt. Say in the PR when an agent helped.</div>
-          </div>
+          <ol class="rules">
+            <li class="beat is-hidden"><span>Ask it to draft the title and the Why from the diff. Check the Why stands alone without Jira, and that it did not invent work the ticket never asked for.</span></li>
+            <li class="beat is-hidden"><span>Ask it to review against the checklist and suggest a 1 to 5. You keep the number.</span></li>
+            <li class="beat is-hidden"><span>It will happily write a test that asserts nothing, or put <code>@Transactional</code> on a private method. That compiles. It is still wrong.</span></li>
+            <li class="beat is-hidden"><span>Do not paste secrets or customer data into a prompt. Say in the PR when an agent helped.</span></li>
+          </ol>
         </section>
 
         <section class="slide" data-segment="close">
