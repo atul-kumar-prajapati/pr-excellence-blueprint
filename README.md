@@ -19,7 +19,7 @@ Split the room. Each group reviews **one** PR. Score it 1–5. Do not send the e
 | `lab/pr-a-promo` | Lab PR A — promo codes |
 | `lab/pr-b-reservation` | Lab PR B — a tidy reservation refactor |
 | `src/main/resources/static/notes.html` | Source for the GitHub Pages notes |
-| `PULL_REQUEST_TEMPLATE.md` | Sample PR template (same copy GitHub uses from `.github/pull_request_template.md`) |
+| `.github/pull_request_template.md` | The in-house PR template from the session |
 
 ## Run the API on your machine
 
