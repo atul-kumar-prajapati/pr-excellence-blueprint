@@ -123,7 +123,7 @@
           <h1>Fill this list. Then open the lab.</h1>
           <div class="grid two">
             <button type="button" class="habit"><strong>Title</strong><span class="hint muted"><small>Click</small></span><span class="need"><small>A title should give the full view of the change, without reading the whole description.</small></span></button>
-            <button type="button" class="habit"><strong>Why</strong><span class="hint muted"><small>Click</small></span><span class="need"><small>The reviewer can see the purpose without opening Jira. A ticket link is not a substitute.</small></span></button>
+            <button type="button" class="habit"><strong>Why</strong><span class="hint muted"><small>Click</small></span><span class="need"><small>Write it in the PR description, the same section as the template. The reviewer can see the purpose without opening Jira. A ticket link is not a substitute. Do not put the why in the title.</small></span></button>
             <button type="button" class="habit"><strong>Tests</strong><span class="hint muted"><small>Click</small></span><span class="need"><small>They would fail if you reverted this.</small></span></button>
             <button type="button" class="habit"><strong>Size</strong><span class="hint muted"><small>Click</small></span><span class="need"><small>A human can review the behavior change. Tests may be longer. That is not a reason to skip them, or to treat a line-count as a hard cap.</small></span></button>
             <button type="button" class="habit"><strong>Non-functionals</strong><span class="hint muted"><small>Click</small></span><span class="need"><small>Durable, fast enough, compliant, observable.</small></span></button>
@@ -134,15 +134,16 @@
 
         <section class="slide" data-segment="anatomy">
           <p class="kicker">Title, in practice · Why, in practice</p>
-          <h1>Say what happened. Then say why, without sending them to Jira.</h1>
+          <h1>The title says what happened. The why goes in the description.</h1>
           <div class="stack">
             <div class="card">
               <p><b>Title, tired:</b> “fix discount bug. Tested locally.”</p>
               <p><b>Title, useful:</b> <code>fix(checkout): round promo discounts to 2dp using HALF_EVEN</code> (use Conventional Commits)</p>
             </div>
             <div class="beat is-hidden card">
-              <p><b>Why, tired:</b> “See Jira.”</p>
-              <p><b>Why, useful:</b> Product wants Friday 15% off checkout. Finance agreed 15% of the current booking total. This PR applies that at booking time.</p>
+              <p><b>Why, in the PR description</b> — the same section as the template. A reviewer should not have to open Jira. Putting this in the title makes the title weird.</p>
+              <p><b>Tired:</b> “See Jira.”</p>
+              <p><b>Useful:</b> Product wants Friday 15% off checkout. Finance agreed 15% of the current booking total. This PR applies that at booking time.</p>
             </div>
           </div>
         </section>
