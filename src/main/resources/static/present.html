@@ -63,7 +63,7 @@
           <p class="kicker">What makes the reviewer’s job easy?</p>
           <h1>They can finish it without guessing.</h1>
           <div class="stack">
-            <div class="card">You followed the coding standards. Lint is already green. They are not here to argue about tabs.</div>
+            <div class="beat is-hidden card">You followed the coding standards. Lint is already green. They are not here to argue about tabs.</div>
             <div class="beat is-hidden card">You ran the tests, and the tests would fail if the change were wrong.</div>
             <div class="beat is-hidden card">The Why is in the PR. They can see the purpose without opening Jira.</div>
             <div class="beat is-hidden card">The production change is small enough to read. Tests can be longer than the code they protect. That is fine. A hard line-count on the whole PR is not the rule. Past a sitting’s worth of behavior change, people skim.</div>
@@ -74,7 +74,7 @@
           <p class="kicker">What makes it safe to release?</p>
           <h1>You already thought the aftermath post Friday deployment.</h1>
           <div class="stack">
-            <div class="card">Logs and metrics so support can see what happened.</div>
+            <div class="beat is-hidden card">Logs and metrics so support can see what happened.</div>
             <div class="beat is-hidden card">The product owner can tell it actually does what was asked, because you attached test evidence.</div>
             <div class="beat is-hidden card">If we have to back out, we know how. Often that is just the previous build. Say so when it is more than that.</div>
             <p class="takeaway beat is-hidden">To know it is safe to release, we have to know who gets hurt and the blast radius.</p>
@@ -136,7 +136,7 @@
           <p class="kicker">Title, in practice · Why, in practice</p>
           <h1>The title says what happened.<br>The why goes in the description.</h1>
           <div class="stack">
-            <div class="card">
+            <div class="beat is-hidden card">
               <p><b>Title, tired:</b> “fix discount bug. Tested locally.”</p>
               <p><b>Title, useful:</b> <code>fix(checkout): round promo discounts to 2dp using HALF_EVEN</code> (use Conventional Commits)</p>
             </div>
