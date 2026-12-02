@@ -412,16 +412,42 @@ textarea {
   font-size: 1.2rem;
 }
 
+.present-mode .grid:has(.who),
+.present-mode .grid:has(.habit) {
+  flex: 1 1 auto;
+  min-height: 0;
+  gap: 0.4rem;
+}
+
+.present-mode .grid.three:has(.who) {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+}
+
+.present-mode .grid.two:has(.habit) {
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+}
+
 .present-mode .who,
 .present-mode .habit {
+  display: flex;
+  flex-direction: column;
   min-height: 0;
-  padding: 0.65rem 0.75rem;
+  height: 100%;
+  padding: 0.4rem 0.5rem;
+  overflow: hidden;
+}
+
+.present-mode .who strong,
+.present-mode .habit strong {
+  font-size: 0.9rem;
 }
 
 .present-mode .who small,
 .present-mode .habit small {
-  font-size: 1.15rem;
-  margin-top: 0.3rem;
+  font-size: 0.8rem;
+  line-height: 1.3;
+  margin-top: 0.2rem;
 }
 
 .present-mode .card {
