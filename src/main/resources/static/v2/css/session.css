@@ -333,3 +333,134 @@ textarea {
   .slide { padding: 1.2rem 1rem 2rem; }
   h1 { font-size: 1.85rem; }
 }
+
+/* Present mode: every revealed beat stays in the viewport. No slide scroll. */
+.present-mode {
+  font-size: clamp(12px, 1.45svh, 16px);
+}
+
+.present-mode .topbar,
+.present-mode .footer {
+  padding: 0.4rem 0.9rem;
+}
+
+.present-mode .topbar,
+.present-mode .footer,
+.present-mode .btn {
+  font-size: 0.85rem;
+}
+
+.present-mode .agenda a {
+  font-size: 0.75rem;
+  padding: 0.25rem 0.4rem;
+}
+
+.present-mode .stage {
+  overflow: hidden;
+}
+
+.present-mode .slide.active {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  padding: 0.7rem 3.5vw 0.8rem;
+  overflow: hidden;
+}
+
+.present-mode .kicker {
+  font-size: 0.72rem;
+  margin: 0 0 0.25rem;
+}
+
+.present-mode h1 {
+  font-size: clamp(1.15rem, 3vh, 1.85rem);
+  margin: 0 0 0.45rem;
+}
+
+.present-mode h2 {
+  font-size: 1.05rem;
+}
+
+.present-mode .lead {
+  font-size: 1.05rem;
+}
+
+.present-mode .card {
+  padding: 0.45rem 0.7rem;
+}
+
+.present-mode .beat {
+  margin-top: 0.4rem;
+}
+
+.present-mode .takeaway {
+  font-size: 1.05rem;
+  margin-top: 0.55rem;
+  padding-left: 0.65rem;
+  border-left-width: 4px;
+}
+
+.present-mode .grid {
+  gap: 0.45rem;
+  min-height: 0;
+}
+
+.present-mode .grid.three {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.present-mode .who {
+  min-height: 0;
+  padding: 0.4rem 0.5rem;
+}
+
+.present-mode .who small {
+  font-size: 0.78rem;
+  margin-top: 0.25rem;
+}
+
+.present-mode .timeline li {
+  margin: 0.35rem 0;
+  font-size: 1rem;
+}
+
+.present-mode .code {
+  font-size: 0.72rem;
+}
+
+.present-mode .code header {
+  padding: 0.3rem 0.55rem;
+}
+
+.present-mode .code pre {
+  padding: 0.4rem 0.55rem;
+}
+
+.present-mode textarea {
+  min-height: 3.2rem;
+  padding: 0.4rem;
+}
+
+.present-mode .cta {
+  margin-top: 0.6rem;
+  padding: 0.45rem 0.8rem;
+}
+
+@media (max-width: 1100px) {
+  .present-mode .grid.three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-height: 720px) {
+  .present-mode h1 {
+    font-size: clamp(1.05rem, 2.6vh, 1.45rem);
+  }
+  .present-mode .card {
+    padding: 0.35rem 0.55rem;
+  }
+  .present-mode .beat {
+    margin-top: 0.3rem;
+  }
+}
