@@ -135,7 +135,7 @@
         <section class="slide" data-segment="anatomy">
           <p class="kicker">Title, in practice · Why, in practice</p>
           <h1>Say what happened. Then say why, without sending them to Jira.</h1>
-          <div class="grid two">
+          <div class="stack">
             <div class="card">
               <p><b>Title, tired:</b> “fix discount bug. Tested locally.”</p>
               <p><b>Title, useful:</b> <code>fix(checkout): round promo discounts to 2dp using HALF_EVEN</code> (use Conventional Commits)</p>
@@ -178,7 +178,7 @@
         </section>
 
         <section class="slide" data-segment="lab">
-          <div id="lab-a">
+          <div id="lab-a" class="lab-board">
             <p class="kicker">Group A</p>
             <h1>feat(promo): apply percentage codes at checkout</h1>
             <div class="grid two">
@@ -191,12 +191,12 @@
 <span class="diff-line add" data-issue data-theme="release" data-severity="major">+ if (p.getUsedCount() &lt; p.getMaxUses()) { p.setUsedCount(p.getUsedCount() + 1); }</span>
 <span class="diff-line add" data-issue data-theme="release" data-severity="major">+ } catch (Exception e) { return total; }</span></pre>
                 </div>
-                <div class="code" style="margin-top:.6rem">
+                <div class="code">
                   <header>PromoServiceTest.java</header>
 <pre><span class="diff-line add" data-issue data-theme="merge" data-severity="major">+ assertNotNull(result);</span>
 <span class="diff-line add">+ // second test calls applyPromo and asserts nothing</span></pre>
                 </div>
-                <div class="code" style="margin-top:.6rem">
+                <div class="code">
                   <header>promo table</header>
 <pre><span class="diff-line add" data-issue data-theme="release" data-severity="major">+ code VARCHAR(32) NOT NULL,   -- no UNIQUE</span></pre>
                 </div>
@@ -212,14 +212,14 @@
                   <button class="btn" data-score="5">5</button>
                 </p>
                 <button class="btn solid" data-reveal>Show the expert read</button>
-                <div class="expert hidden card" style="margin-top:1rem"></div>
+                <div class="expert hidden card"></div>
               </div>
             </div>
           </div>
         </section>
 
         <section class="slide" data-segment="lab">
-          <div id="lab-b">
+          <div id="lab-b" class="lab-board">
             <p class="kicker">Group B</p>
             <h1>refactor(booking): extract SeatReservationService</h1>
             <div class="grid two">
@@ -234,7 +234,7 @@
 <span class="diff-line del" data-issue data-theme="release" data-severity="blocker">- paymentClient.charge(userId, total, booking.idempotencyKey());</span>
 <span class="diff-line add">+ return paymentClient.charge(userId, total); // retried up to 3 times</span></pre>
                 </div>
-                <div class="code" style="margin-top:.6rem">
+                <div class="code">
                   <header>Controller, JSON, SQL</header>
 <pre><span class="diff-line del" data-issue data-theme="merge" data-severity="blocker">- return bookingService.findForUser(bookingId, user.id());</span>
 <span class="diff-line add">+ return bookingService.findById(bookingId);</span>
@@ -254,7 +254,7 @@
                   <button class="btn" data-score="5">5</button>
                 </p>
                 <button class="btn solid" data-reveal>Show the expert read</button>
-                <div class="expert hidden card" style="margin-top:1rem"></div>
+                <div class="expert hidden card"></div>
               </div>
             </div>
           </div>
@@ -296,13 +296,13 @@
         <section class="slide" data-segment="close">
           <p class="kicker">Take this home</p>
           <h1>Agree the template. Use it on the next PR.</h1>
-          <div class="grid two">
-            <div class="card">Put it in <span class="mono">.github/pull_request_template.md</span></div>
+          <div class="grid home-close">
+            <div class="card">Put the sample in <span class="mono">.github/</span></div>
             <div class="card">Run the self-review prompt before you ping a human.</div>
             <div class="card">Look again in a few weeks: PR size, time to first review, rework.</div>
           </div>
           <p class="takeaway">Session outcome: Easy to review. Safe to release.</p>
-          <p><a class="cta" href="notes.html">Back to notes</a></p>
+          <p><a class="cta" href="https://github.com/atul-kumar-prajapati/pr-excellence-blueprint/blob/main/PULL_REQUEST_TEMPLATE.md">View the sample PR template</a></p>
         </section>
       </main>
       <aside class="notes" id="notes">

@@ -489,9 +489,91 @@ textarea {
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
+.present-mode .home-close {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.present-mode .mono {
+  overflow-wrap: anywhere;
+}
+
 
 .present-mode .code {
-  font-size: 0.82rem;
+  font-size: 0.72rem;
+  overflow: auto;
+}
+
+.present-mode .code pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 0.45rem 0.6rem;
+  line-height: 1.35;
+}
+
+.present-mode .lab-board {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.present-mode .lab-board > .kicker,
+.present-mode .lab-board > h1 {
+  flex-shrink: 0;
+}
+
+.present-mode .lab-board h1 {
+  font-size: clamp(1.2rem, 2.4vw, 1.7rem);
+  margin: 0 0 0.4rem;
+}
+
+.present-mode .lab-board .grid.two {
+  flex: 1 1 auto;
+  min-height: 0;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 0.55rem;
+  overflow: hidden;
+}
+
+.present-mode .lab-board .grid.two > div {
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+}
+
+.present-mode .lab-board .code {
+  font-size: 0.68rem;
+}
+
+.present-mode .lab-board .code + .code {
+  margin-top: 0.4rem;
+}
+
+.present-mode .lab-board .btn {
+  padding: 0.28rem 0.6rem;
+  font-size: 0.85rem;
+}
+
+.present-mode .lab-board .expert {
+  font-size: 0.88rem;
+  line-height: 1.35;
+  margin-top: 0.5rem;
+  max-height: none;
+}
+
+.present-mode .lab-board .expert h3 {
+  font-size: 1rem;
+  margin: 0 0 0.35rem;
+}
+
+.present-mode .lab-board .expert ol {
+  margin: 0.35rem 0;
+  padding-left: 1.2rem;
+}
+
+.present-mode .lab-board .score-readout {
+  margin: 0.35rem 0;
 }
 
 .present-mode textarea {

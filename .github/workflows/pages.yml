@@ -30,6 +30,7 @@ jobs:
           cp -R src/main/resources/static/css _site/deck/css
           cp -R src/main/resources/static/js _site/deck/js
           cp -R src/main/resources/static/v2 _site/v2
+          cp PULL_REQUEST_TEMPLATE.md _site/PULL_REQUEST_TEMPLATE.md
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
