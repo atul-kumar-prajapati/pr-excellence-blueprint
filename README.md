@@ -4,7 +4,7 @@ A 90-minute in-house workshop: raise a PR that is easy to review, safe to merge,
 
 **Session notes:** [atul-kumar-prajapati.github.io/pr-excellence-blueprint](https://atul-kumar-prajapati.github.io/pr-excellence-blueprint/)
 
-Version v1.1 was presented on 3 Dec 2026. Find it at the site’s `v1.1/` path.
+This is v1.2. v1.1, as presented on 3 Dec 2026, is at [/v1.1/](https://atul-kumar-prajapati.github.io/pr-excellence-blueprint/v1.1/). That path exists on the Pages site only, not when you run the app locally.
 
 **Lab (open these, not a local checkout):**
 
