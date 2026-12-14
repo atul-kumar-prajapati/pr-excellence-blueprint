@@ -92,6 +92,17 @@
           </div>
         </section>
 
+        <section class="slide" data-segment="anatomy">
+          <p class="kicker">When PR 2 depends on PR 1</p>
+          <h1>Keep the order visible.</h1>
+          <div class="stack">
+            <div class="card">Branch feature 2 from the PR 1 branch. Open PR 2 as a draft against PR 1. List the order under Linked PRs and merge order.</div>
+            <div class="card">When PR 1 gets comments, fix it with new commits on PR 1. Bring PR 2 up to date from PR 1.</div>
+            <div class="card">If PR 1 was squash-merged, run <code>git rebase --onto main &lt;old-pr-1-head&gt;</code> on PR 2, then retarget it to main.</div>
+            <div class="card">Keep the stack two or three deep.</div>
+          </div>
+        </section>
+
         <section class="slide" data-segment="who">
           <p class="kicker">4. Who is this PR for</p>
           <h1>The usual answer is “the reviewer.” That is not accurate in one sense.</h1>
@@ -140,6 +151,7 @@
             <button type="button" class="habit"><strong>Non-functionals</strong><span class="hint muted"><small>Click</small></span><span class="need"><small>Durable, fast enough, compliant, observable.</small></span></button>
             <button type="button" class="habit"><strong>Lint</strong><span class="hint muted"><small>Click</small></span><span class="need"><small>Already run. Not a review comment.</small></span></button>
             <button type="button" class="habit"><strong>Evidence</strong><span class="hint muted"><small>Click</small></span><span class="need"><small>Show it, or say you did not run it, with a justified reason.</small></span></button>
+            <div class="card"><b>After review comments:</b> When code changes, update the description and evidence. Reply to each comment with the fixing commit. Ask for review again.</div>
           </div>
         </section>
 
