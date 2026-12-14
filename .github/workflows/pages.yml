@@ -19,6 +19,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: v1.1
+          path: old-version
       - name: Assemble the public session site
         run: |
           mkdir -p _site/deck
@@ -30,6 +34,11 @@ jobs:
           cp -R src/main/resources/static/css _site/deck/css
           cp -R src/main/resources/static/js _site/deck/js
           cp -R src/main/resources/static/v2 _site/v2
+          mkdir -p _site/v1.1
+          cp old-version/src/main/resources/static/notes.html _site/v1.1/index.html
+          cp old-version/src/main/resources/static/notes.html _site/v1.1/notes.html
+          cp old-version/src/main/resources/static/present.html _site/v1.1/present.html
+          cp -R old-version/src/main/resources/static/v2 _site/v1.1/v2
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:

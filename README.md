@@ -4,6 +4,8 @@ A 90-minute in-house workshop: raise a PR that is easy to review, safe to merge,
 
 **Session notes:** [atul-kumar-prajapati.github.io/pr-excellence-blueprint](https://atul-kumar-prajapati.github.io/pr-excellence-blueprint/)
 
+Version v1.1 was presented on 3 Dec 2026. Find it at the site’s `v1.1/` path.
+
 **Lab (open these, not a local checkout):**
 
 - Group A — [PR #1 promo codes](https://github.com/atul-kumar-prajapati/pr-excellence-blueprint/pull/1)
