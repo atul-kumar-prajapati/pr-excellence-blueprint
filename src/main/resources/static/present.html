@@ -66,7 +66,18 @@
             <div class="beat is-hidden card">You followed the coding standards. Lint is already green. They are not here to argue about tabs.</div>
             <div class="beat is-hidden card">You ran the tests, and the tests would fail if the change were wrong.</div>
             <div class="beat is-hidden card">The Why is in the PR. They can see the purpose without opening Jira.</div>
-            <div class="beat is-hidden card">The production change is small enough to read. Tests can be longer than the code they protect. That is fine. A hard line-count on the whole PR is not the rule. Past a sitting’s worth of behavior change, people skim.</div>
+            <div class="beat is-hidden card">The production change is small enough to read. Count production behaviour change. Do not count tests, generated files, lockfiles, or pure renames and moves. Put mechanical renames in their own PR. Tests can be longer than the code they protect. A hard line-count on the whole PR is not the rule. A sitting is about 30 minutes of review, or roughly 400 lines of production behavior change. This is a guide, not a cap. A client hard cap wins.</div>
+          </div>
+        </section>
+
+        <section class="slide" data-segment="anatomy">
+          <p class="kicker">How to split</p>
+          <h1>Split the change so each PR has one job.</h1>
+          <div class="stack">
+            <div class="card">By layer. Migration, then service, then API, then UI.</div>
+            <div class="card">Refactor first, behaviour change second. Move the booking code, then change the booking rule.</div>
+            <div class="card">Use a feature flag. Ship promo support off, then enable it after checks.</div>
+            <div class="card">One vertical slice at a time. Ship one reservation path before the next.</div>
           </div>
         </section>
 

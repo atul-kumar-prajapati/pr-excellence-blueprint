@@ -94,7 +94,15 @@
     <li>You followed the coding standards. Lint is already green. They are not here to argue about tabs.</li>
     <li>You ran the tests, and the tests would fail if the change were wrong.</li>
     <li>The Why is in the PR. They can see the purpose without opening Jira.</li>
-    <li>The production change is small enough to read. Tests can be longer than the code they protect. That is fine. A hard line-count on the whole PR is not the rule. Past a sitting’s worth of behavior change, people skim.</li>
+    <li>The production change is small enough to read. Tests can be longer than the code they protect. That is fine. A hard line-count on the whole PR is not the rule. A sitting is about 30 minutes of review, or roughly 400 lines of production behavior change. This is a guide, not a cap. A client hard cap wins. Count production behavior change. Tests, generated files, lockfiles, and pure renames or moves do not count. Put mechanical renames in their own PR.</li>
+  </ul>
+
+  <h2>How to split</h2>
+  <ul>
+    <li><b>By layer.</b> Migration, then service, then API, then UI.</li>
+    <li><b>Refactor first, behaviour change second.</b> Move the booking code, then change the booking rule.</li>
+    <li><b>Use a feature flag.</b> Ship promo support off, then enable it after checks.</li>
+    <li><b>One vertical slice at a time.</b> Ship one reservation path before the next.</li>
   </ul>
 
   <p><b>What makes it safe to release?</b></p>
@@ -136,7 +144,7 @@
     <li><b>Title.</b> A title should give the full view of the change, without reading the whole description.</li>
     <li><b>Why.</b> Write it in the description. An unclear description means you still have to find why this PR exists. A why there saves that lookup.</li>
     <li><b>Tests.</b> They would fail if you reverted this.</li>
-    <li><b>Size.</b> A human can review the behavior change. Tests may be longer. That is not a reason to skip them, or to treat a line-count as a hard cap.</li>
+    <li><b>Size.</b> A human can review the behavior change. Tests may be longer. That is not a reason to skip them, or to treat a line-count as a hard cap. Count production behaviour change. Tests, generated files, lockfiles, and pure renames or moves do not count. Put mechanical renames in their own PR.</li>
     <li><b>Non-functionals.</b> Durable, fast enough, compliant, observable.</li>
     <li><b>Lint.</b> Already run. Not a review comment.</li>
     <li><b>Evidence.</b> Show it, or say you did not run it, with a justified reason.</li>
