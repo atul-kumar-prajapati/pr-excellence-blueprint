@@ -62,6 +62,7 @@
   <p>90 minutes. Tech-stack agnostic principles.</p>
   <p>Examples: Java backend focused.</p>
   <p><b>Goal:</b> Raise an (AI-assisted) PR that a human can actually review and that you can ship on a Friday with confidence.</p>
+  <p><b>Lab hook:</b> The description says “no behaviour change”. PR #2 changes <code>findAllByIdForUpdate</code> to <code>findAllById</code>.</p>
   <p><b>Lab PRs:</b> <a href="https://github.com/atul-kumar-prajapati/pr-excellence-blueprint/pull/1">Group A — promo</a> · <a href="https://github.com/atul-kumar-prajapati/pr-excellence-blueprint/pull/2">Group B — reservation</a></p>
 
   <h2>1. Why this, now</h2>
@@ -94,7 +95,7 @@
     <li>You followed the coding standards. Lint is already green. They are not here to argue about tabs.</li>
     <li>You ran the tests, and the tests would fail if the change were wrong.</li>
     <li>The Why is in the PR. They can see the purpose without opening Jira.</li>
-    <li>The production change is small enough to read. Tests can be longer than the code they protect. That is fine. A hard line-count on the whole PR is not the rule. A sitting is about 30 minutes of review, or roughly 400 lines of production behavior change. This is a guide, not a cap. A client hard cap wins. Count production behavior change. Tests, generated files, lockfiles, and pure renames or moves do not count. Put mechanical renames in their own PR.</li>
+    <li>The production change is small enough to read. Tests can be longer than the code they protect. That is fine. A hard line-count on the whole PR is not the rule. A sitting is about 30 minutes of review, or roughly 400 lines of production behavior change. This is a guide, not a cap. A client hard cap wins. Count production behaviour change. Tests, generated files, lockfiles, and pure renames or moves do not count. Put mechanical renames in their own PR. </li>
   </ul>
 
   <h2>How to split</h2>
@@ -141,6 +142,16 @@
     <li><b>CEO / security.</b> Incident with our name on it. They need authz at the boundary, no secrets, no personal data in logs.</li>
     <li><b>The next agent.</b> Stale markdown can be problematic. They need the docs updated with the change.</li>
   </ul>
+  <h2>Which change touches whom</h2>
+  <ul>
+    <li>Any PR: reviewer, security, the next agent.</li>
+    <li>JSON or API contract: frontend, other teams.</li>
+    <li>Schema or migration: DBA, on-call.</li>
+    <li>New failure mode or log change: support, on-call.</li>
+    <li>Acceptance criteria: product owner, tester.</li>
+  </ul>
+  <p>Why is one problem statement in the Why section. Stakeholder impact goes under Reviewer notes.</p>
+
   <p><b>Same backend change, three asks:</b></p>
   <ul>
     <li>Frontend: did you rename a field we already ship?</li>
@@ -151,13 +162,27 @@
   <h2>5. Habits, then we open a PR</h2>
   <ul>
     <li><b>Title.</b> A title should give the full view of the change, without reading the whole description.</li>
-    <li><b>Why.</b> Write it in the description. An unclear description means you still have to find why this PR exists. A why there saves that lookup.</li>
-    <li><b>Tests.</b> They would fail if you reverted this.</li>
+    <li><b>Why? one problem.</b> Use the Why section for one problem statement and why this PR exists now.</li>
+    <li><b>Test evidence.</b> Tests are automated and stay in the repo. They would fail if behaviour were wrong.</li>
     <li><b>Size.</b> A human can review the behavior change. Tests may be longer. That is not a reason to skip them, or to treat a line-count as a hard cap. Count production behaviour change. Tests, generated files, lockfiles, and pure renames or moves do not count. Put mechanical renames in their own PR.</li>
-    <li><b>Non-functionals.</b> Durable, fast enough, compliant, observable.</li>
+    <li><b>Reviewer notes.</b> Name who is affected and what they need. Add risks, rollout, rollback, and observability.</li>
     <li><b>Lint.</b> Already run. Not a review comment.</li>
-    <li><b>Evidence.</b> Show it, or say you did not run it, with a justified reason.</li>
+    <li><b>Verification evidence.</b> Show proof for this change, or say what you did not run and why.</li>
   </ul>
+  <h3>Tests and evidence</h3>
+  <p>Tests are automated and stay in the repo. Evidence is proof for this change: a CI link, screenshot, request and response sample, or migration dry run.</p>
+  <p>A coverage percentage is not evidence. The promo test only says <code>assertNotNull(result)</code>. It raises coverage and proves nothing.</p>
+
+  <h3>A good promo PR description</h3>
+  <p><b>Title:</b> feat(promo): apply percentage codes at checkout</p>
+  <p><b>What changed?</b> Apply FRIDAY15 to a booking total.</p>
+  <p><b>Why?</b> Customers need the agreed 15% Friday discount.</p>
+  <p><b>Verification evidence</b> CI link and promo request/response sample.</p>
+  <p><b>Test evidence</b> Test 15% off 249.50 gives 212.08.</p>
+  <p><b>Linked PRs and merge order</b> Not applicable. Standalone change.</p>
+  <p><b>Reviewer notes</b> Check rounding, one-use limits, and duplicate codes.</p>
+  <p>Not applicable sections need one line with a reason, as the template asks.</p>
+
   <p><b>Title, in practice</b></p>
   <ul>
     <li>Tired: “fix discount bug. Tested locally.”</li>
@@ -168,13 +193,13 @@
     <li><b>Description, not clear:</b> You have to find why this PR exists.</li>
     <li><b>Why, in the description:</b> Saves that lookup. The reason sits with the change. You do not go somewhere else for it.</li>
   </ul>
-  <p><b>How ready is this PR to merge? Pick 1 to 5.</b></p>
+  <p><b>How ready is this PR to merge? Pick 1 to 5.</b> Too big, split it, is a separate verdict at any score.</p>
   <ul>
     <li><b>5</b> Merge now.</li>
     <li><b>4</b> Small comments only. Safe after those.</li>
     <li><b>3</b> Some risk. You wrote it in the PR. Not a blocker.</li>
     <li><b>2</b> Must fix before merge.</li>
-    <li><b>1</b> Too big or the approach is wrong. Split it.</li>
+    <li><b>1</b> Do not merge as it is.</li>
   </ul>
 
   <h2>6. Lab</h2>

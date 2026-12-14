@@ -33,6 +33,7 @@
           <h1>How to raise great PRs</h1>
           <p class="lead">90 minutes. Tech-stack agnostic principles.</p>
           <p>Examples: Java backend focused.</p>
+          <p><b>Lab hook:</b> The description says “no behaviour change”. PR #2 changes <code>findAllByIdForUpdate</code> to <code>findAllById</code>.</p>
           <p><b>Goal:</b> Raise an (AI-assisted) PR that a human can actually review and that you can ship on a Friday with confidence.</p>
         </section>
 
@@ -131,6 +132,18 @@
         </section>
 
         <section class="slide" data-segment="who">
+          <p class="kicker">Which change touches whom</p>
+          <h1>Pick the people this diff affects.</h1>
+          <div class="card">
+            <p><b>Any PR:</b> reviewer, security, the next agent.</p>
+            <p><b>JSON or API contract:</b> frontend, other teams.</p>
+            <p><b>Schema or migration:</b> DBA, on-call.</p>
+            <p><b>New failure mode or log change:</b> support, on-call.</p>
+            <p><b>Acceptance criteria:</b> product owner, tester.</p>
+          </div>
+        </section>
+
+        <section class="slide" data-segment="who">
           <p class="kicker">Same backend change, three asks</p>
           <h1>Write the PR so those people are covered.</h1>
           <div class="grid three">
@@ -144,14 +157,25 @@
           <p class="kicker">5. Habits, then we open a PR</p>
           <h1>Fill this list. Then open the lab.</h1>
           <div class="grid two">
-            <button type="button" class="habit"><strong>Title</strong><span class="hint muted"><small>Click</small></span><span class="need"><small>A title should give the full view of the change, without reading the whole description.</small></span></button>
-            <button type="button" class="habit"><strong>Why</strong><span class="hint muted"><small>Click</small></span><span class="need"><small>Write it in the description. An unclear description means you still have to find why this PR exists. A why there saves that lookup.</small></span></button>
-            <button type="button" class="habit"><strong>Tests</strong><span class="hint muted"><small>Click</small></span><span class="need"><small>They would fail if you reverted this.</small></span></button>
+            <button type="button" class="habit"><strong>What changed? title</strong><span class="hint muted"><small>Click</small></span><span class="need"><small>A title should give the full view of the change, without reading the whole description.</small></span></button>
+            <button type="button" class="habit"><strong>Why? one problem</strong><span class="hint muted"><small>Click</small></span><span class="need"><small>Use the template section Why? Write one problem statement and why this PR exists now.</small></span></button>
+            <button type="button" class="habit"><strong>Test evidence</strong><span class="hint muted"><small>Click</small></span><span class="need"><small>Tests are automated checks. They stay in the repo and fail if behaviour is wrong.</small></span></button>
             <button type="button" class="habit"><strong>Size</strong><span class="hint muted"><small>Click</small></span><span class="need"><small>A human can review the behavior change. Tests may be longer. That is not a reason to skip them, or to treat a line-count as a hard cap.</small></span></button>
-            <button type="button" class="habit"><strong>Non-functionals</strong><span class="hint muted"><small>Click</small></span><span class="need"><small>Durable, fast enough, compliant, observable.</small></span></button>
+            <button type="button" class="habit"><strong>Reviewer notes</strong><span class="hint muted"><small>Click</small></span><span class="need"><small>Name who is affected and what they need. Add risks, rollout, rollback, and observability.</small></span></button>
             <button type="button" class="habit"><strong>Lint</strong><span class="hint muted"><small>Click</small></span><span class="need"><small>Already run. Not a review comment.</small></span></button>
-            <button type="button" class="habit"><strong>Evidence</strong><span class="hint muted"><small>Click</small></span><span class="need"><small>Show it, or say you did not run it, with a justified reason.</small></span></button>
+            <button type="button" class="habit"><strong>Verification evidence</strong><span class="hint muted"><small>Click</small></span><span class="need"><small>Evidence proves this change: CI link, screenshot, request and response, or migration dry run.</small></span></button>
             <div class="card"><b>After review comments:</b> When code changes, update the description and evidence. Reply to each comment with the fixing commit. Ask for review again.</div>
+          </div>
+        </section>
+
+        <section class="slide" data-segment="anatomy">
+          <p class="kicker">Tests and evidence</p>
+          <h1>They answer different things.</h1>
+          <div class="stack">
+            <div class="card">Tests are automated and stay in the repo.</div>
+            <div class="card">Evidence is proof for this change: CI link, screenshot, request and response, or migration dry run.</div>
+            <div class="card">A coverage percentage is not evidence.</div>
+            <div class="card">The promo test only says <code>assertNotNull(result)</code>. It raises coverage and proves nothing.</div>
           </div>
         </section>
 
@@ -167,6 +191,20 @@
               <p><b>Description, not clear:</b> You have to find why this PR exists.</p>
               <p><b>Why, in the description:</b> Saves that lookup. The reason sits with the change. You do not go somewhere else for it.</p>
             </div>
+          </div>
+        </section>
+
+        <section class="slide" data-segment="anatomy">
+          <p class="kicker">A good PR description</p>
+          <h1>feat(promo): apply percentage codes at checkout</h1>
+          <div class="card">
+            <p><b>What changed?</b> Apply FRIDAY15 to a booking total.</p>
+            <p><b>Why?</b> Customers need the agreed 15% Friday discount.</p>
+            <p><b>Test evidence</b> Test 15% off 249.50 gives 212.08.</p>
+            <p><b>Verification evidence</b> CI link and promo request/response sample.</p>
+            <p><b>Linked PRs and merge order</b> Not applicable. Standalone change.</p>
+            <p><b>Reviewer notes</b> Check rounding, one-use limits, and duplicate codes.</p>
+            <p>Not applicable sections need one line with a reason.</p>
           </div>
         </section>
 
