@@ -11,14 +11,14 @@
     <header class="topbar">
       <a class="brand" href="notes.html">Notes</a>
       <nav class="agenda" aria-label="Agenda">
-        <a href="#slide-1" data-segment="why">Why</a>
-        <a href="#slide-4" data-segment="bar">The bar</a>
-        <a href="#slide-7" data-segment="who">Who</a>
-        <a href="#slide-10" data-segment="anatomy">How</a>
-        <a href="#slide-13" data-segment="lab">Lab</a>
-        <a href="#slide-16" data-segment="principles">Rules</a>
-        <a href="#slide-17" data-segment="ai">AI</a>
-        <a href="#slide-18" data-segment="close">Wrap</a>
+        <a href="#slide-1" data-segment="why">Why 10</a>
+        <a href="#slide-4" data-segment="bar">Bar 12</a>
+        <a href="#slide-8" data-segment="who">Who 10</a>
+        <a href="#slide-12" data-segment="anatomy">How 15</a>
+        <a href="#slide-18" data-segment="lab">Lab 25</a>
+        <a href="#slide-21" data-segment="principles">Rules 8</a>
+        <a href="#slide-22" data-segment="ai">AI 5</a>
+        <a href="#slide-23" data-segment="close">Wrap 5</a>
       </nav>
       <div class="clock" id="clock">00:00 / 90:00</div>
       <button class="btn" id="toggle-clock">Start</button>
@@ -71,7 +71,7 @@
           </div>
         </section>
 
-        <section class="slide" data-segment="anatomy">
+        <section class="slide" data-segment="bar">
           <p class="kicker">How to split</p>
           <h1>Split the change so each PR has one job.</h1>
           <div class="stack">
@@ -84,23 +84,12 @@
 
         <section class="slide" data-segment="bar">
           <p class="kicker">What makes it safe to release?</p>
-          <h1>You already thought the aftermath post Friday deployment.</h1>
+          <h1>You have already thought about Friday night.</h1>
           <div class="stack">
             <div class="beat is-hidden card">Logs and metrics so support can see what happened.</div>
             <div class="beat is-hidden card">The product owner can tell it actually does what was asked, because you attached test evidence.</div>
             <div class="beat is-hidden card">If we have to back out, we know how. Often that is just the previous build. Say so when it is more than that.</div>
             <p class="takeaway beat is-hidden">To know it is safe to release, we have to know who gets hurt and the blast radius.</p>
-          </div>
-        </section>
-
-        <section class="slide" data-segment="anatomy">
-          <p class="kicker">When PR 2 depends on PR 1</p>
-          <h1>Keep the order visible.</h1>
-          <div class="stack">
-            <div class="card">Branch feature 2 from the PR 1 branch. Open PR 2 as a draft against PR 1. List the order under Linked PRs and merge order.</div>
-            <div class="card">When PR 1 gets comments, fix it with new commits on PR 1. Bring PR 2 up to date from PR 1.</div>
-            <div class="card">If PR 1 was squash-merged, run <code>git rebase --onto main &lt;old-pr-1-head&gt;</code> on PR 2, then retarget it to main.</div>
-            <div class="card">Keep the stack two or three deep.</div>
           </div>
         </section>
 
@@ -169,6 +158,17 @@
         </section>
 
         <section class="slide" data-segment="anatomy">
+          <p class="kicker">When PR 2 depends on PR 1</p>
+          <h1>Keep the order visible.</h1>
+          <div class="stack">
+            <div class="card">Branch feature 2 from the PR 1 branch. Open PR 2 as a draft against PR 1. List the order under Linked PRs and merge order.</div>
+            <div class="card">When PR 1 gets comments, fix it with new commits on PR 1. Bring PR 2 up to date from PR 1.</div>
+            <div class="card">If PR 1 was squash-merged, run <code>git rebase --onto main &lt;old-pr-1-head&gt;</code> on PR 2, then retarget it to main.</div>
+            <div class="card">Keep the stack two or three deep.</div>
+          </div>
+        </section>
+
+        <section class="slide" data-segment="anatomy">
           <p class="kicker">Tests and evidence</p>
           <h1>They answer different things.</h1>
           <div class="stack">
@@ -198,13 +198,13 @@
           <p class="kicker">A good PR description</p>
           <h1>feat(promo): apply percentage codes at checkout</h1>
           <div class="card">
-            <p><b>What changed?</b> Apply FRIDAY15 to a booking total.</p>
-            <p><b>Why?</b> Customers need the agreed 15% Friday discount.</p>
-            <p><b>Test evidence</b> Test 15% off 249.50 gives 212.08.</p>
-            <p><b>Verification evidence</b> CI link and promo request/response sample.</p>
-            <p><b>Linked PRs and merge order</b> Not applicable. Standalone change.</p>
-            <p><b>Reviewer notes</b> Check rounding, one-use limits, and duplicate codes.</p>
-            <p>Not applicable sections need one line with a reason.</p>
+            <p><b>What changed?</b> Ticket #231. Add promo apply and booking summary endpoints.</p>
+            <p><b>Why?</b> Product wants Friday promo codes. Finance agreed 15% off.</p>
+            <p><b>Verification evidence</b> CI run and request/response for FRIDAY15.</p>
+            <p><b>Test evidence</b> 249.50 at 15% returns 212.08. Expired code leaves total unchanged.</p>
+            <p><b>Linked PRs and merge order</b> Not applicable. Standalone.</p>
+            <p><b>Reviewer notes</b> Check rounding, use limits, duplicate codes.</p>
+            <p><b>Checklist</b> Booking API only. No linked PR.</p>
           </div>
         </section>
 
@@ -216,7 +216,8 @@
             <p><b>4</b> Small comments only. Safe after those.</p>
             <p><b>3</b> Some risk. You wrote it in the PR. Not a blocker.</p>
             <p><b>2</b> Must fix before merge.</p>
-            <p><b>1</b> Too big or the approach is wrong. Split it.</p>
+            <p><b>1</b> Do not merge as it is.</p>
+            <p><b>Too big, split it.</b> This verdict can apply at any score.</p>
           </div>
         </section>
 
@@ -236,6 +237,7 @@
             </div>
           </div>
           <p class="takeaway">Green CI is not the same as safe. Read the deleted lines.</p>
+          <p class="muted">Under 60 minutes? Keep the lab. Walk PR #2 for 10 minutes. Find three deleted lines that disagree with “no behaviour change”.</p>
         </section>
 
         <section class="slide" data-segment="lab">
