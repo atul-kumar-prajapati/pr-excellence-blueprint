@@ -19,8 +19,8 @@
         <a href="#slide-17" data-segment="principles">Rules · 3 min</a>
         <a href="#slide-18" data-segment="close">Wrap · 3 min</a>
       </nav>
-      <div class="clock" id="clock" data-total="45:00">00:00 / 45:00</div>
-      <button class="btn" id="toggle-clock">Start</button>
+      <div class="clock" id="clock" data-total="45:00" style="display:none">00:00 / 45:00</div>
+      <button class="btn" id="toggle-clock" style="display:none">Start</button>
     </header>
     <div class="progress"><span id="progress-bar"></span></div>
 
@@ -57,6 +57,9 @@
         <section class="slide" data-segment="bar">
           <p class="kicker">3. The sentence to remember</p>
           <h1>A great PR makes the reviewer’s job easy, and is safe to release.</h1>
+          <div class="stack">
+            <div class="beat is-hidden card">So we put as much evidence as possible in the PR, to increase the merge confidence.</div>
+          </div>
         </section>
 
         <section class="slide" data-segment="bar">
@@ -222,7 +225,7 @@
         </section>
 
         <section class="slide" data-segment="example">
-          <p class="kicker">The PR template, filled in</p>
+          <p class="kicker">A sample PR walkthrough</p>
           <h1>feat(promo): apply percentage codes at checkout</h1>
           <div class="card">
             <p><b>What changed?</b> <code>POST /api/bookings/{id}/promo?code=</code> applies a percentage code to a booking. New promo table. <code>code</code> is UNIQUE.</p>
@@ -232,7 +235,7 @@
         </section>
 
         <section class="slide" data-segment="example">
-          <p class="kicker">The PR template, filled in · continued</p>
+          <p class="kicker">A sample PR walkthrough · continued</p>
           <h1>Evidence first. Then who is affected.</h1>
           <div class="card">
             <p><b>Verification evidence.</b> Lint and format: clean. Secrets scan: clean. AI self-review against AGENTS.md: done, findings fixed.</p>
@@ -279,7 +282,6 @@
         <button class="btn solid" id="next">Next</button>
         <span class="muted" id="counter">1 / 18</span>
       </div>
-      <span class="muted">v1.2 · 45 minutes · <a href="present.html">90-minute deck</a></span>
       <button class="btn" id="toggle-notes">Notes</button>
     </footer>
   </div>
