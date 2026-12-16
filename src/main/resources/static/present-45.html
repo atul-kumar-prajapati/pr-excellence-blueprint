@@ -11,14 +11,13 @@
     <header class="topbar">
       <a class="brand" href="notes.html">Notes</a>
       <nav class="agenda" aria-label="Agenda">
-        <a href="#slide-1" data-segment="why">Why · 4 min</a>
+        <a href="#slide-1" data-segment="why">Why · 6 min</a>
         <a href="#slide-4" data-segment="bar">The bar · 6 min</a>
-        <a href="#slide-9" data-segment="who">Who · 5 min</a>
-        <a href="#slide-13" data-segment="anatomy">How · 12 min</a>
-        <a href="#slide-20" data-segment="example">Good PR · 9 min</a>
-        <a href="#slide-25" data-segment="principles">Rules · 3 min</a>
-        <a href="#slide-26" data-segment="ai">AI · 2 min</a>
-        <a href="#slide-27" data-segment="close">Wrap · 4 min</a>
+        <a href="#slide-7" data-segment="who">Who · 7 min</a>
+        <a href="#slide-10" data-segment="anatomy">How · 6 min</a>
+        <a href="#slide-12" data-segment="example">Good PR · 14 min</a>
+        <a href="#slide-17" data-segment="principles">Rules · 3 min</a>
+        <a href="#slide-18" data-segment="close">Wrap · 3 min</a>
       </nav>
       <div class="clock" id="clock" data-total="45:00">00:00 / 45:00</div>
       <button class="btn" id="toggle-clock">Start</button>
@@ -72,28 +71,6 @@
         </section>
 
         <section class="slide" data-segment="bar">
-          <p class="kicker">What is a sitting?</p>
-          <h1>About 30 minutes of review.</h1>
-          <div class="stack">
-            <div class="beat is-hidden card">That is roughly 400 lines of production behavior change.</div>
-            <div class="beat is-hidden card">Count the code that changes behavior. Do not count tests, generated files, lockfiles, or pure renames and moves.</div>
-            <div class="beat is-hidden card">Put mechanical renames in their own PR.</div>
-            <div class="beat is-hidden card">This is a guide, not a cap. If your client has a hard cap, the client’s cap wins.</div>
-          </div>
-        </section>
-
-        <section class="slide" data-segment="bar">
-          <p class="kicker">How to split</p>
-          <h1>Split the change so each PR has one job.</h1>
-          <div class="stack">
-            <div class="beat is-hidden card"><b>By layer.</b> The promo table migration first. Then <code>PromoService</code>. Then the checkout endpoint.</div>
-            <div class="beat is-hidden card"><b>Refactor first, behavior change second.</b> Extract <code>SeatReservationService</code> in one PR. Change how seats are held in the next.</div>
-            <div class="beat is-hidden card"><b>Behind a flag.</b> Merge the promo endpoint with the flag off. Turn it on when product is ready for Friday.</div>
-            <div class="beat is-hidden card"><b>One slice at a time.</b> Applying a promo code is one PR. The booking summary is another.</div>
-          </div>
-        </section>
-
-        <section class="slide" data-segment="bar">
           <p class="kicker">What makes it safe to release?</p>
           <h1>You have already thought about Friday night.</h1>
           <div class="stack">
@@ -143,16 +120,6 @@
           </div>
         </section>
 
-        <section class="slide" data-segment="who">
-          <p class="kicker">Same backend change, three asks</p>
-          <h1>Write the PR so those people are covered.</h1>
-          <div class="grid three">
-            <div class="card"><h2>Frontend</h2><p>Did you rename a field we already ship?</p></div>
-            <div class="card"><h2>On-call</h2><p>If this pages me, what do I actually do?</p></div>
-            <div class="card"><h2>Product owner</h2><p>Prove the Friday promo is 15%, not “tested locally.”</p></div>
-          </div>
-        </section>
-
         <section class="slide" data-segment="anatomy">
           <p class="kicker">5. Habits, then we open a PR</p>
           <h1>Fill this list before you open a PR.</h1>
@@ -169,21 +136,6 @@
         </section>
 
         <section class="slide" data-segment="anatomy">
-          <p class="kicker">Title, in practice · Why, in practice</p>
-          <h1>The title says what happened.<br>The why goes in the description.</h1>
-          <div class="stack">
-            <div class="beat is-hidden card">
-              <p><b>Title, tired:</b> “fix discount bug. Tested locally.”</p>
-              <p><b>Title, useful:</b> <code>fix(checkout): round promo discounts to 2dp using HALF_EVEN</code> (use Conventional Commits)</p>
-            </div>
-            <div class="beat is-hidden card">
-              <p><b>Description, not clear:</b> You have to find why this PR exists.</p>
-              <p><b>Why, in the description:</b> Saves that lookup. The reason sits with the change. You do not go somewhere else for it.</p>
-            </div>
-          </div>
-        </section>
-
-        <section class="slide" data-segment="anatomy">
           <p class="kicker">Where it goes in <a href="https://github.com/atul-kumar-prajapati/pr-excellence-blueprint/blob/main/.github/pull_request_template.md">the PR template</a></p>
           <h1>The Why is one problem.<br>Who is affected goes under Reviewer notes.</h1>
           <div class="card">
@@ -193,51 +145,6 @@
             <p><b>Test evidence.</b> What you ran and what it showed: test results, a request and response, a screenshot.</p>
             <p><b>Linked PRs and merge order.</b> The other PRs this one needs, and which goes first.</p>
             <p><b>Reviewer notes.</b> Who is affected and what they need. The risk. How to undo it.</p>
-          </div>
-        </section>
-
-        <section class="slide" data-segment="anatomy">
-          <p class="kicker">Tests and evidence</p>
-          <h1>A test stays in the repo. Evidence shows this change ran.</h1>
-          <div class="stack">
-            <div class="beat is-hidden card">Tests are automated. They stay in the repo, and they fail if you revert the change.</div>
-            <div class="beat is-hidden card">Evidence is what you show for this PR: the CI run, a request and response, a screenshot, a migration dry run.</div>
-            <div class="beat is-hidden card">A coverage percentage is not evidence. A test that only says <code>assertNotNull(result)</code> raises coverage and proves nothing.</div>
-          </div>
-        </section>
-
-        <section class="slide" data-segment="anatomy">
-          <p class="kicker">When PR 2 depends on PR 1</p>
-          <h1>Keep the order visible.</h1>
-          <div class="stack">
-            <div class="beat is-hidden card">Branch PR 2 from the PR 1 branch. Open it as a draft with PR 1 as the base. Write the order under Linked PRs and merge order.</div>
-            <div class="beat is-hidden card">PR 1 gets comments. Fix them on PR 1. Then merge the PR 1 branch into PR 2.</div>
-            <div class="beat is-hidden card">Stop at two or three PRs deep.</div>
-          </div>
-        </section>
-
-        <section class="slide" data-segment="anatomy">
-          <p class="kicker">PR 1 was squash-merged</p>
-          <h1>Move your PR 2 commits onto the new main.</h1>
-          <div class="stack">
-            <div class="beat is-hidden card">Squash-merge turns PR 1 into one new commit on main. Your PR 2 branch still carries the old PR 1 commits.</div>
-            <div class="beat is-hidden card"><code>git fetch</code> brings the new main to your machine.</div>
-            <div class="beat is-hidden card"><code>git rebase --onto origin/main &lt;last-pr-1-commit&gt;</code> picks up only your PR 2 commits and puts them on the new main.</div>
-            <div class="beat is-hidden card"><code>git push --force-with-lease</code> updates PR 2. Your history changed, so a normal push is refused. The lease stops you overwriting a teammate’s push.</div>
-            <div class="beat is-hidden card">Then change the base of PR 2 to main.</div>
-          </div>
-        </section>
-
-        <section class="slide" data-segment="anatomy">
-          <p class="kicker">How ready is this PR to merge?</p>
-          <h1>Pick 1 to 5.</h1>
-          <div class="card">
-            <p><b>5</b> Merge now.</p>
-            <p><b>4</b> Small comments only. Safe after those.</p>
-            <p><b>3</b> Some risk. You wrote it in the PR. Not a blocker.</p>
-            <p><b>2</b> Must fix before merge.</p>
-            <p><b>1</b> The approach is wrong. Start again.</p>
-            <p><b>Too big?</b> That is not a score. Send it back to be split.</p>
           </div>
         </section>
 
@@ -347,27 +254,6 @@
           </ol>
         </section>
 
-        <section class="slide" data-segment="ai">
-          <p class="kicker">8. Agents</p>
-          <h1>Use the agent. You still own every line.</h1>
-          <ol class="rules">
-            <li class="beat is-hidden"><span>Ask it to draft the title and the Why from the diff. Check the Why stands alone without Jira, and that it did not invent work the ticket never asked for.</span></li>
-            <li class="beat is-hidden"><span>Ask it to review against the checklist and suggest a 1 to 5. You keep the number.</span></li>
-            <li class="beat is-hidden"><span>It will happily write a test that asserts nothing, or put <code>@Transactional</code> on a private method. That compiles. It is still wrong.</span></li>
-            <li class="beat is-hidden"><span>Do not paste secrets or customer data into a prompt. Say in the PR when an agent helped.</span></li>
-          </ol>
-        </section>
-
-        <section class="slide" data-segment="close">
-          <p class="kicker">9. Before you go</p>
-          <h1>One thing you will do as an author. One as a reviewer.</h1>
-          <p class="lead">Specific enough that someone could check next month.</p>
-          <div class="grid two">
-            <div class="card"><label>As an author I will<textarea placeholder="e.g. write the Why so nobody has to open Jira"></textarea></label></div>
-            <div class="card"><label>As a reviewer I will<textarea placeholder="e.g. read the deleted lines first"></textarea></label></div>
-          </div>
-        </section>
-
         <section class="slide" data-segment="close">
           <p class="kicker">Take this home</p>
           <h1>Agree the template. Use it on the next PR.</h1>
@@ -391,7 +277,7 @@
       <div>
         <button class="btn" id="prev">Back</button>
         <button class="btn solid" id="next">Next</button>
-        <span class="muted" id="counter">1 / 28</span>
+        <span class="muted" id="counter">1 / 18</span>
       </div>
       <span class="muted">v1.2 · 45 minutes · <a href="present.html">90-minute deck</a></span>
       <button class="btn" id="toggle-notes">Notes</button>
