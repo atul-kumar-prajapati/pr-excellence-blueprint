@@ -58,9 +58,13 @@
       </svg>
     </a>
   </div>
+  <p><small>v1.2 · <a href="v1.1/">v1.1</a> · <a href="present-45.html">45-minute deck</a></small></p>
   <p>90 minutes. Tech-stack agnostic principles.</p>
   <p>Examples: Java backend focused.</p>
   <p><b>Goal:</b> Raise an (AI-assisted) PR that a human can actually review and that you can ship on a Friday with confidence.</p>
+  <p><b>Today:</b> You will review a PR that says no behavior change. It swaps <code>findAllByIdForUpdate</code> for <code>findAllById</code>.</p>
+  <p><b>90-minute run:</b> Why 8, the bar 12, who 10, how 20, lab 25, rules 6, agents 4, wrap 5.</p>
+  <p><b>45-minute run:</b> Use the <a href="present-45.html">45-minute deck</a>. Why 6, the bar 6, who 7, how 6, one good PR 14, rules 3, wrap 3. No lab. The lab is the workshop.</p>
   <p><b>Lab PRs:</b> <a href="https://github.com/atul-kumar-prajapati/pr-excellence-blueprint/pull/1">Group A — promo</a> · <a href="https://github.com/atul-kumar-prajapati/pr-excellence-blueprint/pull/2">Group B — reservation</a></p>
 
   <h2>1. Why this, now</h2>
@@ -79,7 +83,7 @@
     <li>One PR. About five thousand lines.</li>
     <li>They said: we cannot merge this.</li>
     <li>If it went in and failed, you would not even know what broke.</li>
-    <li>They reminded us: CodeWalnut is supposed to be the small-PR shop. Reputation on the line.</li>
+    <li>They reminded us: CodeWalnut is known for writing small, atomic PRs. Reputation on the line.</li>
     <li>We split it that night. One around 2,000 lines. Several around 500.</li>
     <li>Then they signed off.</li>
   </ul>
@@ -94,6 +98,22 @@
     <li>You ran the tests, and the tests would fail if the change were wrong.</li>
     <li>The Why is in the PR. They can see the purpose without opening Jira.</li>
     <li>The production change is small enough to read. Tests can be longer than the code they protect. That is fine. A hard line-count on the whole PR is not the rule. Past a sitting’s worth of behavior change, people skim.</li>
+  </ul>
+
+  <p><b>What is a sitting?</b></p>
+  <ul>
+    <li>About 30 minutes of review. That is roughly 400 lines of production behavior change.</li>
+    <li>Count the code that changes behavior. Do not count tests, generated files, lockfiles, or pure renames and moves.</li>
+    <li>Put mechanical renames in their own PR.</li>
+    <li>This is a guide, not a cap. If your client has a hard cap, the client’s cap wins.</li>
+  </ul>
+
+  <p><b>How to split.</b> Split the change so each PR has one job.</p>
+  <ul>
+    <li><b>By layer.</b> The promo table migration first. Then <code>PromoService</code>. Then the checkout endpoint.</li>
+    <li><b>Refactor first, behavior change second.</b> Extract <code>SeatReservationService</code> in one PR. Change how seats are held in the next.</li>
+    <li><b>Behind a flag.</b> Merge the promo endpoint with the flag off. Turn it on when product is ready for Friday.</li>
+    <li><b>One slice at a time.</b> Applying a promo code is one PR. The booking summary is another.</li>
   </ul>
 
   <p><b>What makes it safe to release?</b></p>
@@ -123,6 +143,15 @@
     <li><b>CEO / security.</b> Incident with our name on it. They need authz at the boundary, no secrets, no personal data in logs.</li>
     <li><b>The next agent.</b> Stale markdown can be problematic. They need the docs updated with the change.</li>
   </ul>
+  <p><b>Who does this change touch?</b> Pick the people this diff affects.</p>
+  <ul>
+    <li><b>Any PR:</b> reviewer, security, the next agent.</li>
+    <li><b>JSON or API contract:</b> frontend, other teams.</li>
+    <li><b>Schema or migration:</b> DBA, on-call.</li>
+    <li><b>New failure mode or log change:</b> support, on-call.</li>
+    <li><b>Behavior a customer sees:</b> product owner, tester, customer.</li>
+  </ul>
+
   <p><b>Same backend change, three asks:</b></p>
   <ul>
     <li>Frontend: did you rename a field we already ship?</li>
@@ -139,6 +168,7 @@
     <li><b>Non-functionals.</b> Durable, fast enough, compliant, observable.</li>
     <li><b>Lint.</b> Already run. Not a review comment.</li>
     <li><b>Evidence.</b> Show it, or say you did not run it, with a justified reason.</li>
+    <li><b>After review.</b> The code changed, so update the description and the evidence. Reply to each comment with the commit that fixed it. Then ask for review again.</li>
   </ul>
   <p><b>Title, in practice</b></p>
   <ul>
@@ -150,22 +180,63 @@
     <li><b>Description, not clear:</b> You have to find why this PR exists.</li>
     <li><b>Why, in the description:</b> Saves that lookup. The reason sits with the change. You do not go somewhere else for it.</li>
   </ul>
+  <p><b>Where it goes in the template.</b> The Why is one problem. Who is affected goes in Reviewer notes.</p>
+  <ul>
+    <li><b>What changed?</b> The change, in a few lines.</li>
+    <li><b>Why?</b> The problem, and why this PR exists now. The same for every reader.</li>
+    <li><b>Verification evidence.</b> What you checked before you asked: lint, secrets scan, your own or an AI review.</li>
+    <li><b>Test evidence.</b> What you ran and what it showed: test results, a request and response, a screenshot.</li>
+    <li><b>Linked PRs and merge order.</b> The other PRs this one needs, and which goes first.</li>
+    <li><b>Reviewer notes.</b> Who is affected and what they need. The risk. How to undo it.</li>
+    <li>A section that does not apply gets one line: not applicable, and the reason.</li>
+  </ul>
+  <p><b>Tests and evidence.</b> A test stays in the repo. Evidence shows this change ran.</p>
+  <ul>
+    <li>Tests are automated. They stay in the repo, and they fail if you revert the change.</li>
+    <li>Evidence is what you show for this PR: the CI run, a request and response, a screenshot, a migration dry run.</li>
+    <li>A coverage percentage is not evidence. A test that only says <code>assertNotNull(result)</code> raises coverage and proves nothing.</li>
+  </ul>
+  <p><b>When PR 2 depends on PR 1.</b> Keep the order visible.</p>
+  <ul>
+    <li>Branch PR 2 from the PR 1 branch. Open it as a draft with PR 1 as the base. Write the order under Linked PRs and merge order.</li>
+    <li>PR 1 gets comments. Fix them on PR 1. Then merge the PR 1 branch into PR 2.</li>
+    <li>Stop at two or three PRs deep.</li>
+  </ul>
+  <p><b>PR 1 was squash-merged.</b> Move your PR 2 commits onto the new main.</p>
+  <ul>
+    <li>Squash-merge turns PR 1 into one new commit on main. Your PR 2 branch still carries the old PR 1 commits.</li>
+    <li><code>git fetch</code> brings the new main to your machine.</li>
+    <li><code>git rebase --onto origin/main &lt;last-pr-1-commit&gt;</code> picks up only your PR 2 commits and puts them on the new main.</li>
+    <li><code>git push --force-with-lease</code> updates PR 2. Your history changed, so a normal push is refused. The lease stops you overwriting a teammate’s push.</li>
+    <li>Then change the base of PR 2 to main.</li>
+  </ul>
   <p><b>How ready is this PR to merge? Pick 1 to 5.</b></p>
   <ul>
     <li><b>5</b> Merge now.</li>
     <li><b>4</b> Small comments only. Safe after those.</li>
     <li><b>3</b> Some risk. You wrote it in the PR. Not a blocker.</li>
     <li><b>2</b> Must fix before merge.</li>
-    <li><b>1</b> Too big or the approach is wrong. Split it.</li>
+    <li><b>1</b> The approach is wrong. Start again.</li>
+    <li><b>Too big?</b> That is not a score. Send it back to be split.</li>
   </ul>
 
   <h2>6. Lab</h2>
   <p>Open a real Java PR in this repo. Rank what you find. Give it a score.</p>
   <ul>
     <li><b>Group A</b> · <a href="https://github.com/atul-kumar-prajapati/pr-excellence-blueprint/pull/1">PR #1 — promo codes</a>. The write-up looks finished. Read the money, the tests, and two requests at once on a Friday night.</li>
-    <li><b>Group B</b> · <a href="https://github.com/atul-kumar-prajapati/pr-excellence-blueprint/pull/2">PR #2 — reservation extract</a>. A tidy extract. The template says no behavior change. Read the deleted lines.</li>
+    <li><b>Group B</b> · <a href="https://github.com/atul-kumar-prajapati/pr-excellence-blueprint/pull/2">PR #2 — reservation extract</a>. A tidy extract. The template says no behavior change.</li>
   </ul>
-  <p>Green CI is not the same as safe. Read the deleted lines.</p>
+  <p>Green CI is not the same as safe.</p>
+  <p><b>After the lab: PR #1 once it is fixed.</b> An example. This is how the description would read once the lab findings are fixed.</p>
+  <ul>
+    <li><b>Title.</b> <code>feat(promo): apply percentage codes at checkout</code></li>
+    <li><b>What changed?</b> <code>POST /api/bookings/{id}/promo?code=</code> applies a percentage code to a booking. New promo table. <code>code</code> is UNIQUE.</li>
+    <li><b>Why?</b> Product wants a promo code at checkout for Friday shows. Finance agreed 15% off the booking total, rounded to 2 decimal places. Ticket #231 has more. You do not need it to review this.</li>
+    <li><b>Verification evidence.</b> Lint and format: clean. Secrets scan: clean. AI self-review against AGENTS.md: done, findings fixed.</li>
+    <li><b>Test evidence.</b> 249.50 with FRIDAY15 returns 212.08. Two requests at once on the last use: one gets the discount. An expired code returns a ProblemDetail and the total does not change. Request and response attached. Screenshots: not applicable, no UI in this PR.</li>
+    <li><b>Linked PRs and merge order.</b> None. The booking summary endpoint is a separate PR.</li>
+    <li><b>Reviewer notes.</b> Customers see the new total. Support sees a rejected code in the log with the booking id, no email. Start at <code>PromoService.applyPromo</code>. To undo, revert the PR. The promo table is new and nothing else reads it.</li>
+  </ul>
 
   <h2>7. Five rules we will not drop</h2>
   <ul>

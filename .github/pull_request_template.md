@@ -50,7 +50,7 @@
 
 ## Reviewer notes
 
-<!-- Risks, trade-offs, anything needing a closer look, and how to undo this if it misbehaves. -->
+<!-- Who is affected and what they need. Risks, trade-offs, anything needing a closer look, and how to undo this if it misbehaves. -->
 
 -
 

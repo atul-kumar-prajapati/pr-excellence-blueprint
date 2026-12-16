@@ -11,14 +11,14 @@
     <header class="topbar">
       <a class="brand" href="notes.html">Notes</a>
       <nav class="agenda" aria-label="Agenda">
-        <a href="#slide-1" data-segment="why">Why</a>
-        <a href="#slide-4" data-segment="bar">The bar</a>
-        <a href="#slide-7" data-segment="who">Who</a>
-        <a href="#slide-10" data-segment="anatomy">How</a>
-        <a href="#slide-13" data-segment="lab">Lab</a>
-        <a href="#slide-16" data-segment="principles">Rules</a>
-        <a href="#slide-17" data-segment="ai">AI</a>
-        <a href="#slide-18" data-segment="close">Wrap</a>
+        <a href="#slide-1" data-segment="why">Why · 8 min</a>
+        <a href="#slide-4" data-segment="bar">The bar · 12 min</a>
+        <a href="#slide-9" data-segment="who">Who · 10 min</a>
+        <a href="#slide-13" data-segment="anatomy">How · 20 min</a>
+        <a href="#slide-20" data-segment="lab">Lab · 25 min</a>
+        <a href="#slide-25" data-segment="principles">Rules · 6 min</a>
+        <a href="#slide-26" data-segment="ai">AI · 4 min</a>
+        <a href="#slide-27" data-segment="close">Wrap · 5 min</a>
       </nav>
       <div class="clock" id="clock">00:00 / 90:00</div>
       <button class="btn" id="toggle-clock">Start</button>
@@ -34,6 +34,7 @@
           <p class="lead">90 minutes. Tech-stack agnostic principles.</p>
           <p>Examples: Java backend focused.</p>
           <p><b>Goal:</b> Raise an (AI-assisted) PR that a human can actually review and that you can ship on a Friday with confidence.</p>
+          <p><b>Today:</b> You will review a PR that says no behavior change. It swaps <code>findAllByIdForUpdate</code> for <code>findAllById</code>.</p>
         </section>
 
         <section class="slide" data-segment="why">
@@ -50,7 +51,7 @@
         <section class="slide" data-segment="why">
           <p class="kicker">2. The cost of a large PR</p>
           <h1>We raised a 5,000-line PR. They said no.</h1>
-          <p class="story beat is-hidden">One PR. About five thousand lines. They said we cannot merge this. If it went in and failed, you would not even know what broke. They reminded us: CodeWalnut is supposed to be the small-PR shop. Reputation on the line. We split it that night. One around 2,000 lines. Several around 500. Then they signed off.</p>
+          <p class="story beat is-hidden">One PR. About five thousand lines. They said we cannot merge this. If it went in and failed, you would not even know what broke. They reminded us: CodeWalnut is known for writing small, atomic PRs. Reputation on the line. We split it that night. One around 2,000 lines. Several around 500. Then they signed off.</p>
           <p class="takeaway beat is-hidden">A big PR does not save time. It hides the break, and it burns the people who have to merge it.</p>
         </section>
 
@@ -71,8 +72,30 @@
         </section>
 
         <section class="slide" data-segment="bar">
+          <p class="kicker">What is a sitting?</p>
+          <h1>About 30 minutes of review.</h1>
+          <div class="stack">
+            <div class="beat is-hidden card">That is roughly 400 lines of production behavior change.</div>
+            <div class="beat is-hidden card">Count the code that changes behavior. Do not count tests, generated files, lockfiles, or pure renames and moves.</div>
+            <div class="beat is-hidden card">Put mechanical renames in their own PR.</div>
+            <div class="beat is-hidden card">This is a guide, not a cap. If your client has a hard cap, the client’s cap wins.</div>
+          </div>
+        </section>
+
+        <section class="slide" data-segment="bar">
+          <p class="kicker">How to split</p>
+          <h1>Split the change so each PR has one job.</h1>
+          <div class="stack">
+            <div class="beat is-hidden card"><b>By layer.</b> The promo table migration first. Then <code>PromoService</code>. Then the checkout endpoint.</div>
+            <div class="beat is-hidden card"><b>Refactor first, behavior change second.</b> Extract <code>SeatReservationService</code> in one PR. Change how seats are held in the next.</div>
+            <div class="beat is-hidden card"><b>Behind a flag.</b> Merge the promo endpoint with the flag off. Turn it on when product is ready for Friday.</div>
+            <div class="beat is-hidden card"><b>One slice at a time.</b> Applying a promo code is one PR. The booking summary is another.</div>
+          </div>
+        </section>
+
+        <section class="slide" data-segment="bar">
           <p class="kicker">What makes it safe to release?</p>
-          <h1>You already thought the aftermath post Friday deployment.</h1>
+          <h1>You have already thought about release night.</h1>
           <div class="stack">
             <div class="beat is-hidden card">Logs and metrics so support can see what happened.</div>
             <div class="beat is-hidden card">The product owner can tell it actually does what was asked, because you attached test evidence.</div>
@@ -84,8 +107,8 @@
         <section class="slide" data-segment="who">
           <p class="kicker">4. Who is this PR for</p>
           <h1>The usual answer is “the reviewer.” That is not accurate in one sense.</h1>
-          <p class="lead">Not everyone reads your PR. A customer never opens GitHub. They feel the total on the ticket.</p>
-          <p>But there are different stakeholders, at different levels. Each person: why they care, and what they need from you.</p>
+          <p class="lead">Not everyone reads your PR.<br>A customer never opens GitHub. They feel the total on the ticket.</p>
+          <p>But there are different stakeholders, at different levels.<br>Each person: why they care, and what they need from you.</p>
           <p class="muted">Click a name on the next slide.</p>
         </section>
 
@@ -105,6 +128,18 @@
             <button type="button" class="who"><strong>Future you</strong><span class="hint muted"><small>Click</small></span><span class="need"><small>Two years later, nobody knows why. They need the why in the PR, not only in Jira, and the ticket or ADR.</small></span></button>
             <button type="button" class="who"><strong>CEO / security</strong><span class="hint muted"><small>Click</small></span><span class="need"><small>Incident with our name on it. They need authz at the boundary, no secrets, no personal data in logs.</small></span></button>
             <button type="button" class="who"><strong>The next agent</strong><span class="hint muted"><small>Click</small></span><span class="need"><small>Stale markdown can be problematic. They need the docs updated with the change.</small></span></button>
+          </div>
+        </section>
+
+        <section class="slide" data-segment="who">
+          <p class="kicker">Who does this change touch?</p>
+          <h1>Pick the people this diff affects.</h1>
+          <div class="card">
+            <p><b>Any PR:</b> reviewer, security, the next agent.</p>
+            <p><b>JSON or API contract:</b> frontend, other teams.</p>
+            <p><b>Schema or migration:</b> DBA, on-call.</p>
+            <p><b>New failure mode or log change:</b> support, on-call.</p>
+            <p><b>Behavior a customer sees:</b> product owner, tester, customer.</p>
           </div>
         </section>
 
@@ -129,6 +164,7 @@
             <button type="button" class="habit"><strong>Non-functionals</strong><span class="hint muted"><small>Click</small></span><span class="need"><small>Durable, fast enough, compliant, observable.</small></span></button>
             <button type="button" class="habit"><strong>Lint</strong><span class="hint muted"><small>Click</small></span><span class="need"><small>Already run. Not a review comment.</small></span></button>
             <button type="button" class="habit"><strong>Evidence</strong><span class="hint muted"><small>Click</small></span><span class="need"><small>Show it, or say you did not run it, with a justified reason.</small></span></button>
+            <button type="button" class="habit"><strong>After review</strong><span class="hint muted"><small>Click</small></span><span class="need"><small>Update the description and evidence. Say which commit fixed each comment.</small></span></button>
           </div>
         </section>
 
@@ -148,6 +184,51 @@
         </section>
 
         <section class="slide" data-segment="anatomy">
+          <p class="kicker">Where it goes in the template</p>
+          <h1>The Why is one problem.<br>Who is affected goes in Reviewer notes.</h1>
+          <div class="card">
+            <p><b>What changed?</b> The change, in a few lines.</p>
+            <p><b>Why?</b> The problem, and why this PR exists now. The same for every reader.</p>
+            <p><b>Verification evidence.</b> What you checked before you asked: lint, secrets scan, your own or an AI review.</p>
+            <p><b>Test evidence.</b> What you ran and what it showed: test results, a request and response, a screenshot.</p>
+            <p><b>Linked PRs and merge order.</b> The other PRs this one needs, and which goes first.</p>
+            <p><b>Reviewer notes.</b> Who is affected and what they need. The risk. How to undo it.</p>
+          </div>
+        </section>
+
+        <section class="slide" data-segment="anatomy">
+          <p class="kicker">Tests and evidence</p>
+          <h1>A test stays in the repo. Evidence shows this change ran.</h1>
+          <div class="stack">
+            <div class="beat is-hidden card">Tests are automated. They stay in the repo, and they fail if you revert the change.</div>
+            <div class="beat is-hidden card">Evidence is what you show for this PR: the CI run, a request and response, a screenshot, a migration dry run.</div>
+            <div class="beat is-hidden card">A coverage percentage is not evidence. A test that only says <code>assertNotNull(result)</code> raises coverage and proves nothing.</div>
+          </div>
+        </section>
+
+        <section class="slide" data-segment="anatomy">
+          <p class="kicker">When PR 2 depends on PR 1</p>
+          <h1>Keep the order visible.</h1>
+          <div class="stack">
+            <div class="beat is-hidden card">Branch PR 2 from the PR 1 branch. Open it as a draft with PR 1 as the base. Write the order under Linked PRs and merge order.</div>
+            <div class="beat is-hidden card">PR 1 gets comments. Fix them on PR 1. Then merge the PR 1 branch into PR 2.</div>
+            <div class="beat is-hidden card">Stop at two or three PRs deep.</div>
+          </div>
+        </section>
+
+        <section class="slide" data-segment="anatomy">
+          <p class="kicker">PR 1 was squash-merged</p>
+          <h1>Move your PR 2 commits onto the new main.</h1>
+          <div class="stack">
+            <div class="beat is-hidden card">Squash-merge turns PR 1 into one new commit on main. Your PR 2 branch still carries the old PR 1 commits.</div>
+            <div class="beat is-hidden card"><code>git fetch</code> brings the new main to your machine.</div>
+            <div class="beat is-hidden card"><code>git rebase --onto origin/main &lt;last-pr-1-commit&gt;</code> picks up only your PR 2 commits and puts them on the new main.</div>
+            <div class="beat is-hidden card"><code>git push --force-with-lease</code> updates PR 2. Your history changed, so a normal push is refused. The lease stops you overwriting a teammate’s push.</div>
+            <div class="beat is-hidden card">Then change the base of PR 2 to main.</div>
+          </div>
+        </section>
+
+        <section class="slide" data-segment="anatomy">
           <p class="kicker">How ready is this PR to merge?</p>
           <h1>Pick 1 to 5.</h1>
           <div class="card">
@@ -155,13 +236,14 @@
             <p><b>4</b> Small comments only. Safe after those.</p>
             <p><b>3</b> Some risk. You wrote it in the PR. Not a blocker.</p>
             <p><b>2</b> Must fix before merge.</p>
-            <p><b>1</b> Too big or the approach is wrong. Split it.</p>
+            <p><b>1</b> The approach is wrong. Start again.</p>
+            <p><b>Too big?</b> That is not a score. Send it back to be split.</p>
           </div>
         </section>
 
         <section class="slide" data-segment="lab">
           <p class="kicker">6. Lab</p>
-          <h1>Open a real Java PR in this repo. Rank what you find. Give it a score.</h1>
+          <h1>Open a real Java PR in this repo.<br>Rank what you find.<br>Give it a score.</h1>
           <div class="grid two">
             <div class="card">
               <h2>Group A</h2>
@@ -171,10 +253,10 @@
             <div class="card">
               <h2>Group B</h2>
               <p><a href="https://github.com/atul-kumar-prajapati/pr-excellence-blueprint/pull/2">PR #2 — reservation extract</a></p>
-              <p>A tidy extract. The template says no behavior change. Read the deleted lines.</p>
+              <p>A tidy extract. The template says no behavior change.</p>
             </div>
           </div>
-          <p class="takeaway">Green CI is not the same as safe. Read the deleted lines.</p>
+          <p class="takeaway">Green CI is not the same as safe.</p>
         </section>
 
         <section class="slide" data-segment="lab">
@@ -260,6 +342,27 @@
           </div>
         </section>
 
+        <section class="slide" data-segment="lab">
+          <p class="kicker">After the lab · PR #1 once it is fixed</p>
+          <h1>feat(promo): apply percentage codes at checkout</h1>
+          <div class="card">
+            <p><b>What changed?</b> <code>POST /api/bookings/{id}/promo?code=</code> applies a percentage code to a booking. New promo table. <code>code</code> is UNIQUE.</p>
+            <p><b>Why?</b> Product wants a promo code at checkout for Friday shows. Finance agreed 15% off the booking total, rounded to 2 decimal places. Ticket #231 has more. You do not need it to review this.</p>
+            <p><b>Linked PRs and merge order.</b> None. The booking summary endpoint is a separate PR.</p>
+          </div>
+          <p class="muted">An example. This is how the description would read once the lab findings are fixed.</p>
+        </section>
+
+        <section class="slide" data-segment="lab">
+          <p class="kicker">After the lab · the same description, continued</p>
+          <h1>Evidence first. Then who is affected.</h1>
+          <div class="card">
+            <p><b>Verification evidence.</b> Lint and format: clean. Secrets scan: clean. AI self-review against AGENTS.md: done, findings fixed.</p>
+            <p><b>Test evidence.</b> 249.50 with FRIDAY15 returns 212.08. Two requests at once on the last use: one gets the discount. An expired code returns a ProblemDetail and the total does not change. Request and response attached. Screenshots: not applicable, no UI in this PR.</p>
+            <p><b>Reviewer notes.</b> Customers see the new total. Support sees a rejected code in the log with the booking id, no email. Start at <code>PromoService.applyPromo</code>. To undo, revert the PR. The promo table is new and nothing else reads it.</p>
+          </div>
+        </section>
+
         <section class="slide" data-segment="principles">
           <p class="kicker">7. Five rules we will not drop</p>
           <h1>Hold these after the lab.</h1>
@@ -315,8 +418,9 @@
       <div>
         <button class="btn" id="prev">Back</button>
         <button class="btn solid" id="next">Next</button>
-        <span class="muted" id="counter">1 / 20</span>
+        <span class="muted" id="counter">1 / 28</span>
       </div>
+      <span class="muted">v1.2 · <a href="v1.1/present.html">v1.1</a></span>
       <button class="btn" id="toggle-notes">Notes</button>
     </footer>
   </div>
