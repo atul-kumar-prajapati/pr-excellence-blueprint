@@ -55,7 +55,7 @@ document.getElementById("toggle-clock").addEventListener("click", () => {
     const elapsed = Math.floor((Date.now() - startedAt) / 1000);
     const m = String(Math.floor(elapsed / 60)).padStart(2, "0");
     const s = String(elapsed % 60).padStart(2, "0");
-    clockEl.textContent = `${m}:${s} / 90:00`;
+    clockEl.textContent = `${m}:${s} / ${clockEl.dataset.total ?? "90:00"}`;
   }, 500);
 });
 

@@ -21,6 +21,8 @@ Split the room. Each group reviews **one** PR. Score it 1–5. Do not send the e
 | `lab/pr-a-promo` | Lab PR A — promo codes |
 | `lab/pr-b-reservation` | Lab PR B — a tidy reservation refactor |
 | `src/main/resources/static/notes.html` | Source for the GitHub Pages notes |
+| `src/main/resources/static/present.html` | The 90-minute deck, with the lab |
+| `src/main/resources/static/present-45.html` | The 45-minute deck: the theory, the template and one good PR. No lab |
 | `.github/pull_request_template.md` | The in-house PR template from the session |
 
 ## Run the API on your machine
