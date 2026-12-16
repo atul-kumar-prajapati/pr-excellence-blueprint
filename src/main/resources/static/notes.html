@@ -83,7 +83,7 @@
     <li>One PR. About five thousand lines.</li>
     <li>They said: we cannot merge this.</li>
     <li>If it went in and failed, you would not even know what broke.</li>
-    <li>They reminded us: CodeWalnut is supposed to be the small-PR shop. Reputation on the line.</li>
+    <li>They reminded us: CodeWalnut is known for writing small, atomic PRs. Reputation on the line.</li>
     <li>We split it that night. One around 2,000 lines. Several around 500.</li>
     <li>Then they signed off.</li>
   </ul>
@@ -200,8 +200,15 @@
   <ul>
     <li>Branch PR 2 from the PR 1 branch. Open it as a draft with PR 1 as the base. Write the order under Linked PRs and merge order.</li>
     <li>PR 1 gets comments. Fix them on PR 1. Then merge the PR 1 branch into PR 2.</li>
-    <li>PR 1 was squash-merged. On the PR 2 branch: <code>git fetch</code>, <code>git rebase --onto origin/main &lt;old-pr-1-head&gt;</code>, <code>git push --force-with-lease</code>. Change the base of PR 2 to main.</li>
     <li>Stop at two or three PRs deep.</li>
+  </ul>
+  <p><b>PR 1 was squash-merged.</b> Move your PR 2 commits onto the new main.</p>
+  <ul>
+    <li>Squash-merge turns PR 1 into one new commit on main. Your PR 2 branch still carries the old PR 1 commits.</li>
+    <li><code>git fetch</code> brings the new main to your machine.</li>
+    <li><code>git rebase --onto origin/main &lt;last-pr-1-commit&gt;</code> picks up only your PR 2 commits and puts them on the new main.</li>
+    <li><code>git push --force-with-lease</code> updates PR 2. Your history changed, so a normal push is refused. The lease stops you overwriting a teammate’s push.</li>
+    <li>Then change the base of PR 2 to main.</li>
   </ul>
   <p><b>How ready is this PR to merge? Pick 1 to 5.</b></p>
   <ul>
@@ -217,10 +224,9 @@
   <p>Open a real Java PR in this repo. Rank what you find. Give it a score.</p>
   <ul>
     <li><b>Group A</b> · <a href="https://github.com/atul-kumar-prajapati/pr-excellence-blueprint/pull/1">PR #1 — promo codes</a>. The write-up looks finished. Read the money, the tests, and two requests at once on a Friday night.</li>
-    <li><b>Group B</b> · <a href="https://github.com/atul-kumar-prajapati/pr-excellence-blueprint/pull/2">PR #2 — reservation extract</a>. A tidy extract. The template says no behavior change. Read the deleted lines.</li>
+    <li><b>Group B</b> · <a href="https://github.com/atul-kumar-prajapati/pr-excellence-blueprint/pull/2">PR #2 — reservation extract</a>. A tidy extract. The template says no behavior change.</li>
   </ul>
-  <p>Green CI is not the same as safe. Read the deleted lines.</p>
-  <p><b>Short on time?</b> Skip Group A. Give PR #2 ten minutes. Find three deleted lines that change behavior.</p>
+  <p>Green CI is not the same as safe.</p>
   <p><b>After the lab: PR #1 once it is fixed.</b> An example. This is how the description would read once the lab findings are fixed.</p>
   <ul>
     <li><b>Title.</b> <code>feat(promo): apply percentage codes at checkout</code></li>
